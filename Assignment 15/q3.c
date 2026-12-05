@@ -1,38 +1,31 @@
 #include <stdio.h>
 
-int main()
-{
+int main() {
     FILE *source, *destination;
-    int ch;
-    int count = 0;
+    int ch, count = 0;
 
     source = fopen("source.txt", "r");
 
-    if (source == NULL)
-    {
-        printf("Cannot open source.txt\n");
+    if (source == NULL) {
+        printf("Error opening source.txt\n");
         return 1;
     }
 
     destination = fopen("destination.txt", "w");
 
-    if (destination == NULL)
-    {
-        printf("Cannot open destination.txt\n");
+    if (destination == NULL) {
+        printf("Error opening destination.txt\n");
         fclose(source);
         return 1;
     }
 
-    while ((ch = fgetc(source)) != EOF)
-    {
-        if (fputc(ch, destination) == EOF)
-        {
+    while ((ch = fgetc(source)) != EOF) {
+        if (fputc(ch, destination) == EOF) {
             printf("Error writing to destination file.\n");
             fclose(source);
             fclose(destination);
             return 1;
         }
-
         count++;
     }
 

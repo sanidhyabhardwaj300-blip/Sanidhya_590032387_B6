@@ -17,14 +17,14 @@ int main()
         return 1;
     }
 
-    printf("Initial values:\n");
+    printf("Initial values are:\n");
 
     for (i = 0; i < n; i++)
     {
         printf("%d ", arr[i]);
     }
 
-    printf("\ncalloc() initializes all allocated memory to zero.\n");
+    printf("\n");
 
     free(arr);
     arr = NULL;

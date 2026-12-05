@@ -24,7 +24,7 @@ int main()
     scanf("%d", &s->roll);
 
     printf("Enter name: ");
-    scanf(" %[^\n]", s->name);
+    scanf(" %49[^\n]", s->name);
 
     printf("Enter marks: ");
     scanf("%f", &s->marks);

@@ -3,7 +3,8 @@
 
 int main()
 {
-    int *arr, *temp;
+    int *arr;
+    int *temp;
     int n, newSize, i;
 
     printf("Enter initial size: ");
@@ -55,6 +56,8 @@ int main()
     {
         printf("%d ", arr[i]);
     }
+
+    printf("\n");
 
     free(arr);
     arr = NULL;

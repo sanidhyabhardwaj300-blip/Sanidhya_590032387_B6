@@ -9,7 +9,9 @@ int *createArray(int n)
     arr = (int *)malloc(n * sizeof(int));
 
     if (arr == NULL)
+    {
         return NULL;
+    }
 
     printf("Enter %d elements:\n", n);
 
@@ -43,6 +45,8 @@ int main()
     {
         printf("%d ", arr[i]);
     }
+
+    printf("\n");
 
     free(arr);
     arr = NULL;

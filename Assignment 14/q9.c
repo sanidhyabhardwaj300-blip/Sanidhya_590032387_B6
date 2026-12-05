@@ -3,7 +3,8 @@
 
 int main()
 {
-    int *oldArray, *newArray;
+    int *oldArray;
+    int *newArray;
     int i;
 
     oldArray = (int *)calloc(3, sizeof(int));
@@ -50,10 +51,12 @@ int main()
         printf("%d ", newArray[i]);
     }
 
-    free(oldArray);
-    free(newArray);
+    printf("\n");
 
+    free(oldArray);
     oldArray = NULL;
+
+    free(newArray);
     newArray = NULL;
 
     return 0;

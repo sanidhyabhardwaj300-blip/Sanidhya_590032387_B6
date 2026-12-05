@@ -30,7 +30,9 @@ int main()
             printf("Memory allocation failed.\n");
 
             for (j = 0; j < i; j++)
+            {
                 free(matrix[j]);
+            }
 
             free(matrix);
             return 1;
@@ -47,7 +49,7 @@ int main()
         }
     }
 
-    printf("\nMatrix:\n");
+    printf("Matrix is:\n");
 
     for (i = 0; i < rows; i++)
     {
@@ -55,6 +57,7 @@ int main()
         {
             printf("%d ", matrix[i][j]);
         }
+
         printf("\n");
     }
 

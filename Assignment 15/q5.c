@@ -1,41 +1,31 @@
 #include <stdio.h>
 #include <string.h>
 
-int main()
-{
+int main() {
     FILE *fp;
-    char line[500];
-    char longest[500] = "";
-    int lineNumber = 0;
-    int maxLength = 0;
+    char line[500], longest[500] = "";
+    int lineNo = 1;
 
     fp = fopen("story.txt", "r");
 
-    if (fp == NULL)
-    {
-        printf("Cannot open story.txt\n");
+    if (fp == NULL) {
+        printf("Error opening story.txt\n");
         return 1;
     }
 
-    while (fgets(line, sizeof(line), fp) != NULL)
-    {
-        lineNumber++;
+    while (fgets(line, sizeof(line), fp) != NULL) {
 
-        printf("%d: %s", lineNumber, line);
+        printf("%d: %s", lineNo, line);
 
-        int length = strlen(line);
-
-        if (length > maxLength)
-        {
-            maxLength = length;
+        if (strlen(line) > strlen(longest))
             strcpy(longest, line);
-        }
+
+        lineNo++;
     }
 
     fclose(fp);
 
     printf("\nLongest line:\n%s", longest);
-    printf("\nLength = %d characters\n", maxLength);
 
     return 0;
 }

@@ -4,8 +4,8 @@
 int main()
 {
     int n, i, sum = 0;
-    int *arr;
     float average;
+    int *arr;
 
     printf("Enter number of elements: ");
     scanf("%d", &n);

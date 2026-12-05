@@ -4,8 +4,8 @@
 int main()
 {
     int n, i;
-    int *arr;
     int largest, smallest;
+    int *arr;
 
     printf("Enter number of elements: ");
     scanf("%d", &n);
@@ -25,7 +25,8 @@ int main()
         scanf("%d", &arr[i]);
     }
 
-    largest = smallest = arr[0];
+    largest = arr[0];
+    smallest = arr[0];
 
     for (i = 1; i < n; i++)
     {

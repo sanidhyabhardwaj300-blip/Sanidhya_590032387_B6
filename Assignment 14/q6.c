@@ -1,62 +1,55 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-struct Student
+int *createArray(int n)
 {
-    int roll;
-    char name[50];
-    float marks;
-};
+    int *arr;
+    int i;
+
+    arr = (int *)malloc(n * sizeof(int));
+
+    if (arr == NULL)
+    {
+        return NULL;
+    }
+
+    printf("Enter %d elements:\n", n);
+
+    for (i = 0; i < n; i++)
+    {
+        scanf("%d", &arr[i]);
+    }
+
+    return arr;
+}
 
 int main()
 {
-    int n, i, highest = 0;
-    struct Student *s;
+    int n, i;
+    int *arr;
 
-    printf("Enter number of students: ");
+    printf("Enter size of array: ");
     scanf("%d", &n);
 
-    s = (struct Student *)malloc(n * sizeof(struct Student));
+    arr = createArray(n);
 
-    if (s == NULL)
+    if (arr == NULL)
     {
         printf("Memory allocation failed.\n");
         return 1;
     }
 
-    for (i = 0; i < n; i++)
-    {
-        printf("\nEnter details of Student %d\n", i + 1);
-
-        printf("Roll Number: ");
-        scanf("%d", &s[i].roll);
-
-        printf("Name: ");
-        scanf(" %[^\n]", s[i].name);
-
-        printf("Marks: ");
-        scanf("%f", &s[i].marks);
-    }
-
-    printf("\nStudent Details:\n");
+    printf("Array elements are:\n");
 
     for (i = 0; i < n; i++)
     {
-        printf("\nRoll Number: %d\n", s[i].roll);
-        printf("Name: %s\n", s[i].name);
-        printf("Marks: %.2f\n", s[i].marks);
-
-        if (s[i].marks > s[highest].marks)
-            highest = i;
+        printf("%d ", arr[i]);
     }
 
-    printf("\nStudent with Highest Marks:\n");
-    printf("Roll Number: %d\n", s[highest].roll);
-    printf("Name: %s\n", s[highest].name);
-    printf("Marks: %.2f\n", s[highest].marks);
+    printf("\n");
 
-    free(s);
-    s = NULL;
+    free(arr);
+    arr = NULL;
 
     return 0;
 }

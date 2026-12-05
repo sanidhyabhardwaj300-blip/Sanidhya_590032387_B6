@@ -1,7 +1,6 @@
 #include <stdio.h>
 
-int main()
-{
+int main() {
     FILE *fp;
     int roll;
     char name[50];
@@ -10,23 +9,22 @@ int main()
 
     fp = fopen("students.txt", "a");
 
-    if (fp == NULL)
-    {
+    if (fp == NULL) {
         printf("Error opening file.\n");
         return 1;
     }
 
     printf("Enter roll number: ");
     scanf("%d", &roll);
+    getchar();
 
     printf("Enter name: ");
-    scanf(" %[^\n]", name);
+    fgets(name, sizeof(name), stdin);
 
     printf("Enter marks: ");
     scanf("%f", &marks);
 
-    if (fprintf(fp, "%d,%s,%.2f\n", roll, name, marks) < 0)
-    {
+    if (fprintf(fp, "%d,%s%.2f\n", roll, name, marks) < 0) {
         printf("Error writing record.\n");
         fclose(fp);
         return 1;
@@ -36,13 +34,12 @@ int main()
 
     fp = fopen("students.txt", "r");
 
-    if (fp == NULL)
-    {
-        printf("Error opening file for reading.\n");
+    if (fp == NULL) {
+        printf("Error opening file.\n");
         return 1;
     }
 
-    printf("\nComplete contents of students.txt:\n");
+    printf("\nComplete contents:\n");
 
     while ((ch = fgetc(fp)) != EOF)
         putchar(ch);

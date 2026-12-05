@@ -1,8 +1,7 @@
 #include <stdio.h>
 #include <ctype.h>
 
-int main()
-{
+int main() {
     FILE *fp;
     int ch;
     int characters = 0, words = 0, lines = 0;
@@ -11,14 +10,12 @@ int main()
 
     fp = fopen("notes.txt", "r");
 
-    if (fp == NULL)
-    {
+    if (fp == NULL) {
         printf("Error opening notes.txt\n");
         return 1;
     }
 
-    while ((ch = fgetc(fp)) != EOF)
-    {
+    while ((ch = fgetc(fp)) != EOF) {
         putchar(ch);
         characters++;
         lastChar = ch;
@@ -26,10 +23,9 @@ int main()
         if (ch == '\n')
             lines++;
 
-        if (isspace(ch))
+        if (isspace(ch)) {
             inWord = 0;
-        else if (!inWord)
-        {
+        } else if (!inWord) {
             words++;
             inWord = 1;
         }
@@ -40,9 +36,9 @@ int main()
 
     fclose(fp);
 
-    printf("\nNumber of characters = %d\n", characters);
-    printf("Number of words = %d\n", words);
-    printf("Number of lines = %d\n", lines);
+    printf("\n\nCharacters = %d\n", characters);
+    printf("Words = %d\n", words);
+    printf("Lines = %d\n", lines);
 
     return 0;
 }
